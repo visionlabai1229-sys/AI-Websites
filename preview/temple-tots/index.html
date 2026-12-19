@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" data-preview>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Temple Tots | Christian Child Care in London, Ontario (concept)</title>
+<meta name="description" content="Licensed, nonprofit Christian child care for ages 3 months to 5 years in Southwest London, Ontario. Full and part-time care at $22/day through CWELCC.">
+<link rel="icon" href="assets/cropped-logo_512px.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        paper: '#FFF9F0', sunk: '#F6EEDF', ink: '#17324A', muted: '#4D6276',
+        brand: { DEFAULT: '#1B6FA8', dark: '#155C8C', tint: '#E3F0F9' },
+        sun: { DEFAULT: '#EE8A2B', tint: '#FDEBD7' },
+        leaf: { DEFAULT: '#9DBE2E', deep: '#5E7A12', tint: '#EEF5D6' },
+        sunshine: '#F6E04B'
+      },
+      fontFamily: {
+        display: ['Fraunces', 'Georgia', 'serif'],
+        body: ['"Nunito Sans"', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --ease-out: cubic-bezier(.16,1,.3,1);
+    --ease-spring: cubic-bezier(.34,1.56,.64,1);
+    --shadow-elev: 0 1px 2px rgba(23,50,74,.06), 0 8px 24px -8px rgba(23,50,74,.14);
+    --shadow-float: 0 2px 4px rgba(23,50,74,.06), 0 24px 48px -16px rgba(23,50,74,.24);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { font-family: 'Nunito Sans', system-ui, sans-serif; line-height: 1.7; color: #17324A; background: #FFF9F0; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .display { font-family: 'Fraunces', Georgia, serif; line-height: 1.08; letter-spacing: -0.03em; }
+  h3 { letter-spacing: -0.015em; line-height: 1.2; }
+  h1, h2, h3 { text-wrap: balance; }
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .hero-glow { background:
+      radial-gradient(42rem 30rem at 88% 8%, rgba(246,224,75,.38), transparent 60%),
+      radial-gradient(36rem 28rem at 70% 30%, rgba(238,138,43,.18), transparent 62%),
+      #FFF9F0; }
+  .soft-band { background:
+      radial-gradient(30rem 20rem at 100% 0%, rgba(157,190,46,.16), transparent 60%),
+      radial-gradient(34rem 24rem at 0% 100%, rgba(246,224,75,.18), transparent 60%),
+      #F6EEDF; }
+  .elev { background: #fff; box-shadow: var(--shadow-elev); }
+  .float { background: #fff; box-shadow: var(--shadow-float); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-weight: 800; border-radius: 14px; padding: .9rem 1.4rem; line-height: 1.2;
+    transition: transform .35s var(--ease-spring), opacity .2s ease; will-change: transform; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #EE8A2B; outline-offset: 3px; border-radius: 12px; }
+  .btn-primary { background: #1B6FA8; color: #fff; box-shadow: 0 1px 2px rgba(21,92,140,.25), 0 10px 22px -10px rgba(21,92,140,.6); position: relative; overflow: hidden; }
+  .btn-primary::after { content: ''; position: absolute; inset: 0; background: #155C8C; opacity: 0; transition: opacity .25s ease; z-index: 0; }
+  .btn-primary:hover::after { opacity: 1; }
+  .btn-primary > * { position: relative; z-index: 1; }
+  .btn-ghost { background: #fff; color: #17324A; box-shadow: inset 0 0 0 1.5px rgba(23,50,74,.16), 0 6px 16px -10px rgba(23,50,74,.25); }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px rgba(27,111,168,.55), 0 10px 20px -10px rgba(23,50,74,.3); }
+
+  .link { color: #1B6FA8; font-weight: 800; background-image: linear-gradient(currentColor, currentColor); background-size: 100% 2px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 2px; }
+  .link:hover { color: #155C8C; }
+  .link:active { opacity: .7; }
+  .nav-link { position: relative; font-weight: 700; color: #17324A; padding: .35rem .1rem; }
+  .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: #EE8A2B; border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
+  .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+  .nav-link:active { opacity: .7; }
+
+  /* Sun-ray eyebrow (from the logo) */
+  .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #C2620F; }
+  .rays { width: 22px; height: 14px; flex: none; }
+
+  /* Status pill */
+  .pulse { position: relative; width: 10px; height: 10px; border-radius: 99px; background: #EE8A2B; flex: none; }
+  .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 99px; background: #EE8A2B; animation: ping 2.2s var(--ease-out) infinite; }
+  @keyframes ping { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+
+  /* Photo frames: placeholder + overlay + multiply tint */
+  .photo { position: relative; overflow: hidden; border-radius: 32px; isolation: isolate; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease-out); }
+  .photo:hover img { transform: scale(1.03); }
+  .photo .tint { position: absolute; inset: 0; background: #FDEBD7; mix-blend-mode: multiply; opacity: .3; pointer-events: none; }
+  .photo .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(23,50,74,.32), rgba(23,50,74,0) 38%); pointer-events: none; }
+  .photo .cap { position: absolute; left: 16px; bottom: 14px; z-index: 2; font-size: .75rem; font-weight: 800; color: #fff; letter-spacing: .02em; }
+
+  .card-lift { transition: transform .45s var(--ease-spring); }
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 70s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bob { animation: bob 7s ease-in-out infinite; }
+  .bob-tilt { animation: bob-tilt 8s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes bob-tilt { 0%,100% { transform: rotate(3deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-10px); } }
+  .sky-am { background: linear-gradient(180deg, #FFF3C4 0%, #FFFBEF 70%, #FFFFFF 100%); }
+  .sky-pm { background: linear-gradient(180deg, #FDD9B0 0%, #FEF0E0 70%, #FFFFFF 100%); transition: opacity .3s linear; }
+  .step { opacity: .45; transition: opacity .5s var(--ease-out); }
+  .step.lit { opacity: 1; }
+  .step .dot { transition: transform .5s var(--ease-spring); }
+  .step.now .dot { transform: scale(1.15); }
+  .no-js .step { opacity: 1; }
+  .card-lift:hover { transform: translateY(-4px); }
+
+  /* FAQ */
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details .chev { transition: transform .35s var(--ease-out); }
+  details[open] .chev { transform: rotate(45deg); }
+  details summary:hover .q { color: #1B6FA8; }
+  details summary:active { opacity: .75; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .reveal.in { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+
+  /* Mobile menu */
+  #menu { transform-origin: top; transition: transform .35s var(--ease-out), opacity .25s ease; }
+  #menu[data-open="false"] { opacity: 0; transform: translateY(-8px) scale(.98); pointer-events: none; }
+  #menu[data-open="true"] { opacity: 1; transform: none; }
+
+  .logo-crop { width: 120px; aspect-ratio: 512 / 296; overflow: hidden; display: block; }
+  .logo-crop img { width: 100%; height: auto; mix-blend-mode: multiply; display: block; }
+
+  /* Hero headline: on desktop each line rises out of its own mask; on phones the whole headline fades up */
+  .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+  .line > span { display: block; transform: translateY(110%); transition: transform 1s var(--ease-out); }
+  .line + .line > span { transition-delay: .09s; }
+  .hero-in .line > span { transform: none; }
+  @media (max-width: 1023.98px) {
+    .line, .line > span { display: inline; }
+    .hero-h1 { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+    .hero-h1.hero-in { opacity: 1; transform: none; }
+  }
+  .no-js .line > span, .no-js .hero-h1 { opacity: 1; transform: none; }
+
+  /* Phone action bar: slides up once the hero buttons scroll away, tucks away over Visit and the footer */
+  #actionBar { transform: translateY(140%); transition: transform .55s var(--ease-spring); }
+  #actionBar.show, .no-js #actionBar { transform: none; }
+
+  /* Preview note (only used when <html data-preview>) */
+  #toast { position: fixed; left: 50%; bottom: 104px; z-index: 70; transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .45s var(--ease-spring); }
+  #toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (min-width: 1024px) { #toast { bottom: 32px; } }
+
+  /* Page-to-page crossfade, header stays put (browsers that support it) */
+  @view-transition { navigation: auto; }
+  header.site { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .38s; animation-timing-function: cubic-bezier(.16,1,.3,1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .step { opacity: 1; }
+    .line > span, .hero-h1 { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body class="no-js">
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sunGrad" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF6B0"/><stop offset=".6" stop-color="#F6E04B" stop-opacity="0"/><stop offset="1" stop-color="#EE8A2B" stop-opacity=".45"/></radialGradient>
+    <symbol id="rays" viewBox="0 0 22 14"><g stroke-linecap="round" stroke-width="2.6" fill="none"><path d="M3 12 1.5 3" stroke="#EE8A2B"/><path d="M8 11.5 9 2" stroke="#F2A33A"/><path d="M13 11.5 17 3.5" stroke="#F6C84B"/><path d="M17 12.5 21 9" stroke="#F6E04B"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-6 6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<!-- Utility bar -->
+<div class="hidden md:block bg-ink text-white/90 text-sm relative z-40">
+  <div class="max-w-6xl mx-auto px-6 h-10 flex items-center justify-between">
+    <span class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-sunshine"><span class="lg:hidden">Concept by VisionLab AI · not the live site</span><span class="hidden lg:inline">Concept preview by VisionLab AI · example photos · not the live site</span></span>
+    <div class="flex items-center gap-6">
+      <a class="nav-link !text-white/90 !font-semibold inline-flex items-center gap-2" href="tel:+15196853206"><svg class="w-4 h-4"><use href="#i-phone"/></svg>519-685-3206</a>
+      <a class="nav-link !text-white/90 !font-semibold hidden xl:inline-flex items-center gap-2" href="mailto:admin@templetots.ca"><svg class="w-4 h-4"><use href="#i-mail"/></svg>admin@templetots.ca</a>
+      <a class="nav-link !text-white/90 !font-semibold hidden lg:inline-flex items-center gap-2" href="#visit"><svg class="w-4 h-4"><use href="#i-pin"/></svg>288 Commissioners Rd W</a>
+    </div>
+  </div>
+</div>
+<!-- Concept label on phones -->
+<div class="md:hidden bg-ink text-sunshine text-center text-[.66rem] font-extrabold uppercase tracking-[.1em] px-4 py-2 relative z-40">Concept by VisionLab AI · not the live site</div>
+
+<!-- Nav -->
+<header class="site sticky top-0 z-50 bg-paper/95 backdrop-blur-md border-b border-ink/5">
+  <div class="max-w-6xl mx-auto px-5 md:px-6 h-[72px] flex items-center justify-between gap-4">
+    <a href="index.html" class="logo-crop rounded-lg" aria-label="Temple Tots home"><img src="assets/logo_512px.jpg" alt="Temple Tots"></a>
+    <nav class="hidden lg:flex items-center gap-8 text-[.95rem]" aria-label="Main">
+      <a class="nav-link" href="#programs">Programs &amp; Fees</a>
+      <a class="nav-link" href="#day">A Day Here</a>
+      <a class="nav-link" href="#about">About Us</a>
+      <a class="nav-link" href="#faq">Questions</a>
+      <a class="nav-link" href="#visit">Visit</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <span class="hidden lg:block"><a href="enrol.html" class="btn btn-primary !py-3 !px-4 text-[.92rem]"><span>Join the waitlist</span></a></span>
+      <button id="menuBtn" class="lg:hidden btn btn-ghost !p-3" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <svg class="w-5 h-5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="menu" data-open="false" class="lg:hidden absolute left-4 right-4 top-[78px] float rounded-[22px] p-3">
+    <nav class="grid text-lg font-bold" aria-label="Mobile">
+      <a class="px-4 py-3 rounded-xl hover:bg-sunk active:opacity-70" href="#programs">Programs &amp; Fees</a>
+      <a class="px-4 py-3 rounded-xl hover:bg-sunk active:opacity-70" href="#day">A Day Here</a>
+      <a class="px-4 py-3 rounded-xl hover:bg-sunk active:opacity-70" href="#about">About Us</a>
+      <a class="px-4 py-3 rounded-xl hover:bg-sunk active:opacity-70" href="#faq">Questions</a>
+      <a class="px-4 py-3 rounded-xl hover:bg-sunk active:opacity-70" href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero-glow relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 md:px-6 pt-12 md:pt-20 pb-28 md:pb-36 grid lg:grid-cols-[1.05fr_.95fr] gap-12 lg:gap-16 items-center">
+    <div>
+      <p class="eyebrow reveal"><svg class="rays"><use href="#rays"/></svg>Licensed Christian child care · Southwest London</p>
+      <h1 class="hero-h1 mt-5 text-[2.6rem] sm:text-6xl lg:text-[3.7rem] font-semibold text-ink"><span class="line"><span>A safe, joyful place</span></span> <span class="line"><span>for little ones to grow.</span></span></h1>
+      <p class="reveal mt-6 text-lg md:text-xl text-muted max-w-xl" style="transition-delay:.22s">Full and part-time care for children from 3 months to 5 years, on the lower level of London Gospel Temple.</p>
+
+      <div class="reveal mt-8 elev rounded-[22px] p-5 md:p-6 max-w-xl" style="transition-delay:.32s" data-bar-hide>
+        <p class="inline-flex items-center gap-2.5 rounded-full bg-sun-tint px-3 py-1 text-[.8rem] font-extrabold text-[#A9520B]"><span class="pulse"></span>Currently full · Waitlist open</p>
+        <p class="mt-3 text-muted">New families join through the London &amp; Middlesex Child Care Waitlist. We'll walk you through every step.</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="enrol.html" class="btn btn-primary w-full sm:w-auto"><span>Join the waitlist</span><svg class="w-5 h-5"><use href="#i-arrow"/></svg></a>
+          <a href="#visit" class="btn btn-ghost w-full sm:w-auto">Book a tour</a>
+        </div>
+      </div>
+      <p class="reveal mt-6 text-sm text-muted flex flex-wrap gap-x-5 gap-y-1" style="transition-delay:.42s">
+        <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-leaf-deep"><use href="#i-check"/></svg>Licensed by the Province of Ontario</span>
+        <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-leaf-deep"><use href="#i-check"/></svg>Nonprofit</span>
+        <span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4 text-leaf-deep"><use href="#i-check"/></svg>CWELCC reduced fees</span>
+      </p>
+    </div>
+
+    <div class="relative isolate reveal" style="transition-delay:.15s">
+      <svg class="absolute -left-14 -top-14 w-48 h-48 -z-10 pointer-events-none" viewBox="0 0 200 200" aria-hidden="true"><g class="spin" stroke-width="9" stroke-linecap="round"><line x1="100" y1="22" x2="100" y2="44" transform="rotate(0 100 100)" stroke="#EE8A2B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(30 100 100)" stroke="#F6C84B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(60 100 100)" stroke="#EE8A2B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(90 100 100)" stroke="#F6C84B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(120 100 100)" stroke="#EE8A2B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(150 100 100)" stroke="#F6C84B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(180 100 100)" stroke="#EE8A2B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(210 100 100)" stroke="#F6C84B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(240 100 100)" stroke="#EE8A2B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(270 100 100)" stroke="#F6C84B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(300 100 100)" stroke="#EE8A2B"/><line x1="100" y1="22" x2="100" y2="44" transform="rotate(330 100 100)" stroke="#F6C84B"/></g><circle cx="100" cy="100" r="44" fill="#F6E04B"/><circle cx="100" cy="100" r="44" fill="url(#sunGrad)"/></svg>
+      <div class="photo aspect-[4/5] float">
+        <img src="assets/photos/tt-hero-preschool.jpg" alt="Example photo of a bright preschool room with low tables, a block shelf and a reading corner" fetchpriority="high">
+        <div class="tint"></div><div class="shade"></div>
+        <span class="cap">Example photo</span>
+      </div>
+      <div class="bob absolute left-3 sm:-left-10 bottom-10 float rounded-[22px] px-5 py-4 max-w-[230px]">
+        <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-leaf-deep">Open year-round</p>
+        <p class="display text-2xl font-semibold mt-1">7:30am – 5:30pm</p>
+        <p class="text-sm text-muted">Monday to Friday</p>
+      </div>
+      <div class="bob-tilt hidden sm:block absolute -right-4 -top-6 w-44 photo aspect-square float !rounded-[26px] ring-4 ring-white">
+        <img src="assets/photos/tt-playground.jpg" alt="Example photo of a fenced playground with a slide, a covered sandbox and maple trees">
+        <div class="tint"></div><div class="shade"></div>
+        <span class="cap !text-[.68rem] !left-3 !bottom-2">Example photo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick facts (floating over the hero edge) -->
+<section aria-label="Quick facts" class="relative z-10 -mt-20 md:-mt-24 px-5 md:px-6">
+  <div class="max-w-6xl mx-auto float rounded-[22px] grid grid-cols-2 lg:grid-cols-4 divide-ink/10 lg:divide-x">
+    <div class="p-5 md:p-7"><p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-muted">Ages</p><p class="display text-xl sm:text-2xl md:text-3xl font-semibold mt-1">3 months – 5 years</p></div>
+    <div class="p-5 md:p-7"><p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-muted">Fees</p><p class="display text-xl sm:text-2xl md:text-3xl font-semibold mt-1">$22 a day</p><p class="text-sm text-muted">CWELCC rate, every age</p></div>
+    <div class="p-5 md:p-7 border-t border-ink/10 lg:border-t-0"><p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-muted">Care</p><p class="display text-xl sm:text-2xl md:text-3xl font-semibold mt-1">Full or part-time</p><p class="text-sm text-muted">1 to 5 full days a week</p></div>
+    <div class="p-5 md:p-7 border-t border-ink/10 lg:border-t-0"><p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-muted">Meals</p><p class="display text-xl sm:text-2xl md:text-3xl font-semibold mt-1">All included</p><p class="text-sm text-muted">Morning snack, lunch, afternoon snack</p></div>
+  </div>
+</section>
+
+<!-- Programs -->
+<section id="programs" class="py-[72px] md:py-[112px]">
+  <div class="max-w-6xl mx-auto px-5 md:px-6">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow"><svg class="rays"><use href="#rays"/></svg>Programs &amp; fees</p>
+      <h2 class="mt-4 text-4xl md:text-5xl font-semibold">Care for every stage, from first naps to graduation day.</h2>
+      <p class="mt-5 text-lg text-muted">Full-time is 5 days a week. Part-time is 1 to 4 full days, based on availability. Every room follows a Biblical-based Christian approach to care.</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6" data-stagger>
+      <article class="reveal card-lift elev rounded-[22px] overflow-hidden flex flex-col">
+        <div class="photo !rounded-none aspect-[16/10]"><img src="assets/photos/tt-infant-room.jpg" alt="Example photo of an infant room with soft play mats, a floor mirror and a rocking chair" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="cap">Example photo</span></div>
+        <div class="p-6 md:p-7 flex flex-col flex-1">
+          <p class="text-sm font-extrabold text-brand">3 – 18 months</p>
+          <h3 class="text-2xl font-semibold mt-1">Infants</h3>
+          <p class="mt-3 text-muted flex-1">Naps in a crib in a quiet space with an educator close by. We use a food checklist with you, so your baby only gets foods they've already tried at home.</p>
+          <div class="mt-5 pt-5 border-t border-ink/10 text-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3"><p class="display text-2xl font-semibold text-ink whitespace-nowrap">$22<span class="text-sm font-body text-muted">/day</span></p><p class="text-muted whitespace-nowrap">$476.67/mo full-time</p></div>
+            <p class="mt-1.5 text-muted">Ratio <span class="font-extrabold text-ink whitespace-nowrap">3 staff : 10 infants</span></p>
+          </div>
+        </div>
+      </article>
+      <article class="reveal card-lift elev rounded-[22px] overflow-hidden flex flex-col">
+        <div class="photo !rounded-none aspect-[16/10]"><img src="assets/photos/tt-toddler-room.jpg" alt="Example photo of a toddler room with a sensory table, cubbies, rain jackets and boots" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="cap">Example photo</span></div>
+        <div class="p-6 md:p-7 flex flex-col flex-1">
+          <p class="text-sm font-extrabold text-leaf-deep">18 – 29 months</p>
+          <h3 class="text-2xl font-semibold mt-1">Toddlers</h3>
+          <p class="mt-3 text-muted flex-1">Building healthy routines at their own pace: toilet training, washroom habits, getting dressed for outside, and rest time.</p>
+          <div class="mt-5 pt-5 border-t border-ink/10 text-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3"><p class="display text-2xl font-semibold text-ink whitespace-nowrap">$22<span class="text-sm font-body text-muted">/day</span></p><p class="text-muted whitespace-nowrap">$476.67/mo full-time</p></div>
+            <p class="mt-1.5 text-muted">Ratio <span class="font-extrabold text-ink whitespace-nowrap">1 staff : 5 toddlers</span></p>
+          </div>
+        </div>
+      </article>
+      <article class="reveal card-lift elev rounded-[22px] overflow-hidden flex flex-col">
+        <div class="photo !rounded-none aspect-[16/10]"><img src="assets/photos/tt-preschool-room.jpg" alt="Example photo of a preschool room with a play kitchen, an easel and a book display" loading="lazy"><div class="tint"></div><div class="shade"></div><span class="cap">Example photo</span></div>
+        <div class="p-6 md:p-7 flex flex-col flex-1">
+          <p class="text-sm font-extrabold text-[#C2620F]">30 months – graduation</p>
+          <h3 class="text-2xl font-semibold mt-1">Preschool</h3>
+          <p class="mt-3 text-muted flex-1">Group and individual learning all day long, with science, computer time, dramatic play, library and stories, and music.</p>
+          <div class="mt-5 pt-5 border-t border-ink/10 text-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3"><p class="display text-2xl font-semibold text-ink whitespace-nowrap">$22<span class="text-sm font-body text-muted">/day</span></p><p class="text-muted whitespace-nowrap">$476.67/mo full-time</p></div>
+            <p class="mt-1.5 text-muted">Ratio <span class="font-extrabold text-ink whitespace-nowrap">1 staff : 8 preschoolers</span></p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="reveal mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[22px] bg-leaf-tint px-6 py-5">
+      <p class="text-ink"><strong>No registration fee</strong> (waived since January 1, 2025). <strong>Child care fee subsidies accepted.</strong></p>
+      <a href="enrol.html#fees" class="link inline-flex items-center gap-1.5 shrink-0">Full fees and how enrolment works <svg class="w-4 h-4"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- A day here -->
+<section id="day" class="soft-band py-[72px] md:py-[112px]">
+  <div class="max-w-6xl mx-auto px-5 md:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+    <div class="reveal lg:sticky lg:top-[112px]">
+      <p class="eyebrow"><svg class="rays"><use href="#rays"/></svg>A day at Temple Tots</p>
+      <h2 class="mt-4 text-4xl md:text-5xl font-semibold">Busy mornings, rest after lunch, and lots of time outside.</h2>
+      <p class="mt-5 text-lg text-muted">Devotions and worship songs are part of every day, and learning happens in groups and one-on-one all day long. We get outside as much as we can and check the weather to keep it safe.</p>
+      <ul class="mt-8 flex flex-wrap gap-2.5" aria-label="Regular activities">
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Devotions &amp; worship songs</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Gym &amp; gross motor</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Crafts &amp; sensory play</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Group times</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Outside play</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Science</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Computer time</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Block play</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Dramatic play</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Library &amp; stories</li>
+        <li class="rounded-full bg-white px-4 py-2 text-sm font-bold shadow-[0_1px_2px_rgba(23,50,74,.06)]">Music</li>
+      </ul>
+    </div>
+
+    <div class="reveal elev rounded-[22px] relative" id="dayCard">
+      <div class="sticky top-[72px] z-10 rounded-t-[22px] overflow-hidden px-6 md:px-8 pt-5 pb-3 border-b border-ink/5">
+        <div class="absolute inset-0 sky-am"></div>
+        <div class="absolute inset-0 sky-pm" id="skyPm" style="opacity:0"></div>
+        <svg class="relative w-full h-auto block" viewBox="0 0 320 112" aria-hidden="true">
+          <path d="M14 100 H306" stroke="#17324A" stroke-opacity=".12" stroke-width="1.5"/>
+          <path d="M24 100 A136 84 0 0 1 296 100" fill="none" stroke="#17324A" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+          <g id="daySun" transform="translate(24 100)">
+            <g class="spin" stroke-width="3" stroke-linecap="round"><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(0)" stroke="#EE8A2B"/><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(45)" stroke="#F6C84B"/><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(90)" stroke="#EE8A2B"/><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(135)" stroke="#F6C84B"/><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(180)" stroke="#EE8A2B"/><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(225)" stroke="#F6C84B"/><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(270)" stroke="#EE8A2B"/><line x1="0" y1="-21" x2="0" y2="-15" transform="rotate(315)" stroke="#F6C84B"/></g>
+            <circle r="11" fill="#F6E04B"/><circle r="11" fill="url(#sunGrad)"/>
+          </g>
+        </svg>
+        <div class="relative flex justify-between text-[.72rem] font-extrabold uppercase tracking-[.12em] text-muted mt-2"><span>7:30am · Drop-off</span><span>5:30pm · Pickup</span></div>
+      </div>
+      <ol class="p-6 md:p-8 relative" id="dayList">
+      <li class="step flex gap-4 pb-6 relative"><span class="dot w-9 h-9 rounded-full bg-sun-tint text-[#A9520B] font-extrabold grid place-items-center shrink-0">1</span><div><p class="font-extrabold">Arrival &amp; open play</p><p class="text-muted text-[.95rem]">Classroom activities as friends arrive.</p></div></li>
+      <li class="step flex gap-4 pb-6"><span class="dot w-9 h-9 rounded-full bg-sun-tint text-[#A9520B] font-extrabold grid place-items-center shrink-0">2</span><div><p class="font-extrabold">Morning snack</p><p class="text-muted text-[.95rem]">Provided every day.</p></div></li>
+      <li class="step flex gap-4 pb-6"><span class="dot w-9 h-9 rounded-full bg-leaf-tint text-leaf-deep font-extrabold grid place-items-center shrink-0">3</span><div><p class="font-extrabold">Outside &amp; gym time</p><p class="text-muted text-[.95rem]">Gross motor play outside or in the gym.</p></div></li>
+      <li class="step flex gap-4 pb-6"><span class="dot w-9 h-9 rounded-full bg-sun-tint text-[#A9520B] font-extrabold grid place-items-center shrink-0">4</span><div><p class="font-extrabold">Lunch</p><p class="text-muted text-[.95rem]">Provided. Allergies and food restrictions accommodated.</p></div></li>
+      <li class="step flex gap-4 pb-6"><span class="dot w-9 h-9 rounded-full bg-brand-tint text-brand font-extrabold grid place-items-center shrink-0">5</span><div><p class="font-extrabold">Rest time</p><p class="text-muted text-[.95rem]">Cribs for infants, cots for older children, with an educator in the room. Non-nappers get quiet activities: books, drawing, puzzles.</p></div></li>
+      <li class="step flex gap-4 pb-6"><span class="dot w-9 h-9 rounded-full bg-leaf-tint text-leaf-deep font-extrabold grid place-items-center shrink-0">6</span><div><p class="font-extrabold">More outside &amp; gym time</p></div></li>
+      <li class="step flex gap-4"><span class="dot w-9 h-9 rounded-full bg-sun-tint text-[#A9520B] font-extrabold grid place-items-center shrink-0">7</span><div><p class="font-extrabold">Afternoon snack &amp; open play</p><p class="text-muted text-[.95rem]">Until pickup, any time before 5:30pm.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- About / faith -->
+<section id="about" class="py-[72px] md:py-[112px]">
+  <div class="max-w-6xl mx-auto px-5 md:px-6">
+    <div class="grid lg:grid-cols-[1.2fr_.8fr] gap-10 lg:gap-16 items-center">
+      <div class="reveal">
+        <p class="eyebrow"><svg class="rays"><use href="#rays"/></svg>Who we are</p>
+        <blockquote class="mt-5">
+          <p class="display text-3xl md:text-[2.75rem] font-medium leading-[1.15] text-ink">“Our vision is to be a light in the community and a help to parents as they support the development of their precious children.”</p>
+        </blockquote>
+        <p class="mt-6 text-lg text-muted max-w-2xl">Temple Tots is a nonprofit Christian daycare on the lower level of London Gospel Temple. Our mission is a safe, healthy and joyful place where every child is truly valued and has every chance to grow intellectually, physically, socially, emotionally and spiritually.</p>
+      </div>
+      <figure class="reveal float rounded-[22px] p-7 md:p-8 relative">
+        <svg class="absolute -top-4 right-8 w-12 h-8" aria-hidden="true"><use href="#rays"/></svg>
+        <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-brand">A message from our Program Administrator</p>
+        <p class="mt-4 text-ink">Welcome to Temple Tots! Our team builds solid, trusting relationships with every child in our care. We give each child a supportive place with genuine interest, warmth and understanding.</p>
+        <p class="mt-3 text-ink">Thank you for the chance to care for your child. We look forward to hearing from you!</p>
+        <figcaption class="mt-5 pt-5 border-t border-ink/10">
+          <p class="font-extrabold leading-tight">Program Administrator</p><p class="text-sm text-muted">Temple Tots</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Staff + safety -->
+    <div class="mt-16 md:mt-24">
+      <h3 class="reveal display text-3xl md:text-4xl font-semibold">Who's caring for your child</h3>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4" data-stagger>
+        <div class="reveal elev rounded-[22px] p-6"><svg class="w-6 h-6 text-leaf-deep"><use href="#i-check"/></svg><p class="mt-3 font-extrabold">Registered educators in every room</p><p class="text-muted text-[.95rem] mt-1">Each classroom has 1 or 2 Registered Early Childhood Educators (RECE), renewed every year with the College of ECE.</p></div>
+        <div class="reveal elev rounded-[22px] p-6"><svg class="w-6 h-6 text-leaf-deep"><use href="#i-check"/></svg><p class="mt-3 font-extrabold">Screened every year</p><p class="text-muted text-[.95rem] mt-1">All staff have a vulnerable sector check, reviewed annually.</p></div>
+        <div class="reveal elev rounded-[22px] p-6"><svg class="w-6 h-6 text-leaf-deep"><use href="#i-check"/></svg><p class="mt-3 font-extrabold">Trained for emergencies</p><p class="text-muted text-[.95rem] mt-1">Standard First Aid and CPR, anaphylaxis and WHMIS training. Food handler certificates for food prep staff.</p></div>
+        <div class="reveal elev rounded-[22px] p-6"><svg class="w-6 h-6 text-leaf-deep"><use href="#i-check"/></svg><p class="mt-3 font-extrabold">Safe pickup, every time</p><p class="text-muted text-[.95rem] mt-1">Only people on your Procare list can pick up. We ask for photo ID from anyone we haven't met.</p></div>
+        <div class="reveal elev rounded-[22px] p-6"><svg class="w-6 h-6 text-leaf-deep"><use href="#i-check"/></svg><p class="mt-3 font-extrabold">Licensed by Ontario</p><p class="text-muted text-[.95rem] mt-1">Licensed by the Province of Ontario under the Child Care and Early Years Act. We follow Health Unit and Fire Department guidelines.</p></div>
+        <div class="reveal elev rounded-[22px] p-6"><svg class="w-6 h-6 text-leaf-deep"><use href="#i-check"/></svg><p class="mt-3 font-extrabold">Allergies taken seriously</p><p class="text-muted text-[.95rem] mt-1">Tell us about any allergy or food restriction and we'll plan safe alternatives together.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How enrolment works -->
+<section class="pb-[72px] md:pb-[112px]">
+  <div class="max-w-6xl mx-auto px-5 md:px-6">
+    <div class="reveal rounded-[32px] bg-ink text-white p-7 md:p-12 relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(28rem 18rem at 95% 0%, rgba(246,224,75,.22), transparent 60%), radial-gradient(30rem 20rem at 0% 100%, rgba(27,111,168,.45), transparent 60%);"></div>
+      <div class="relative grid lg:grid-cols-[.9fr_1.1fr] gap-10 items-center">
+        <div>
+          <p class="eyebrow !text-sunshine"><svg class="rays"><use href="#rays"/></svg>How enrolment works</p>
+          <h2 class="mt-4 text-4xl md:text-5xl font-semibold">We're full right now. Here's how to get in line.</h2>
+          <p class="mt-5 text-white/75 text-lg">All licensed child care in London and Middlesex runs through one city waitlist.</p>
+          <a href="enrol.html" class="btn btn-primary mt-7 !bg-white !text-ink"><span>See the full steps</span><svg class="w-5 h-5"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ol class="grid sm:grid-cols-2 gap-4">
+          <li class="rounded-[22px] bg-white/[.07] ring-1 ring-white/10 p-5"><p class="display text-3xl text-sunshine">1</p><p class="font-extrabold mt-2">Apply on the city waitlist</p><p class="text-white/70 text-[.95rem]">Add Temple Tots to your application.</p></li>
+          <li class="rounded-[22px] bg-white/[.07] ring-1 ring-white/10 p-5"><p class="display text-3xl text-sunshine">2</p><p class="font-extrabold mt-2">We let you know</p><p class="text-white/70 text-[.95rem]">When a space is coming, reply within 3 business days.</p></li>
+          <li class="rounded-[22px] bg-white/[.07] ring-1 ring-white/10 p-5"><p class="display text-3xl text-sunshine">3</p><p class="font-extrabold mt-2">Tour and offer</p><p class="text-white/70 text-[.95rem]">Meet us, see the rooms, then 1 week to accept.</p></li>
+          <li class="rounded-[22px] bg-white/[.07] ring-1 ring-white/10 p-5"><p class="display text-3xl text-sunshine">4</p><p class="font-extrabold mt-2">Deposit and first visits</p><p class="text-white/70 text-[.95rem]">Short visits with you to help your child settle in.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="pb-[72px] md:pb-[112px]">
+  <div class="max-w-6xl mx-auto px-5 md:px-6 grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16">
+    <div class="reveal">
+      <p class="eyebrow"><svg class="rays"><use href="#rays"/></svg>Questions parents ask</p>
+      <h2 class="mt-4 text-4xl md:text-5xl font-semibold">The quick answers.</h2>
+      <p class="mt-5 text-lg text-muted">Something we didn't cover? Call <a class="link whitespace-nowrap" href="tel:+15196853206">519-685-3206</a> or email <a class="link" href="mailto:admin@templetots.ca">admin@templetots.ca</a>.</p>
+    </div>
+    <div class="grid gap-3" data-stagger>
+      <details class="reveal elev rounded-[18px] px-6 py-5" open>
+        <summary class="flex items-center justify-between gap-4"><span class="q font-extrabold text-lg">Do you offer part-time care?</span><span class="chev text-2xl text-brand leading-none">+</span></summary>
+        <p class="mt-3 text-muted">Yes. Part-time is 1 to 4 full days a week, based on availability. We don't have half-day rates: you're welcome to bring your child for half a day, but it's billed as a full day.</p>
+      </details>
+      <details class="reveal elev rounded-[18px] px-6 py-5">
+        <summary class="flex items-center justify-between gap-4"><span class="q font-extrabold text-lg">Do you accept child care fee subsidies?</span><span class="chev text-2xl text-brand leading-none">+</span></summary>
+        <p class="mt-3 text-muted">Yes, we accept all children on child care fee subsidies. If you have a subsidy or Ontario Works, please get confirmation of enrolment from your case worker as soon as you can.</p>
+      </details>
+      <details class="reveal elev rounded-[18px] px-6 py-5">
+        <summary class="flex items-center justify-between gap-4"><span class="q font-extrabold text-lg">What do I need to bring?</span><span class="chev text-2xl text-brand leading-none">+</span></summary>
+        <p class="mt-3 text-muted">Diapers and wipes, a couple of changes of clothes, sunscreen, a water bottle, and clothing and footwear for outside. We provide all meals and snacks.</p>
+      </details>
+      <details class="reveal elev rounded-[18px] px-6 py-5">
+        <summary class="flex items-center justify-between gap-4"><span class="q font-extrabold text-lg">Who can pick up my child?</span><span class="chev text-2xl text-brand leading-none">+</span></summary>
+        <p class="mt-3 text-muted">Only the people you list in your Procare app profile. We'll ask for photo ID from anyone we haven't met, and we won't release your child to anyone who isn't on the list.</p>
+      </details>
+      <details class="reveal elev rounded-[18px] px-6 py-5">
+        <summary class="flex items-center justify-between gap-4"><span class="q font-extrabold text-lg">How do payments work?</span><span class="chev text-2xl text-brand leading-none">+</span></summary>
+        <p class="mt-3 text-muted">By e-transfer to <a class="link" href="mailto:billing@templetots.ca">billing@templetots.ca</a>. Fees apply for all absences, including sick days and vacations. We ask for 30 days' written notice if you're leaving.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Visit -->
+<section id="visit" class="soft-band py-[72px] md:py-[112px]" data-bar-hide>
+  <div class="max-w-6xl mx-auto px-5 md:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="reveal">
+      <p class="eyebrow"><svg class="rays"><use href="#rays"/></svg>Visit us</p>
+      <h2 class="mt-4 text-4xl md:text-5xl font-semibold">Come see us.</h2>
+      <p class="mt-5 text-lg text-muted max-w-lg">Tours are by appointment, so we're free to show you around properly. Call or email and we'll find a time that works.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="tel:+15196853206" class="btn btn-primary"><svg class="w-5 h-5"><use href="#i-phone"/></svg><span>Call 519-685-3206</span></a>
+        <a href="mailto:admin@templetots.ca?subject=Tour%20request" class="btn btn-ghost"><svg class="w-5 h-5"><use href="#i-mail"/></svg>Email to book a tour</a>
+      </div>
+    </div>
+    <div class="reveal float rounded-[22px] p-7 md:p-8">
+      <div class="grid sm:grid-cols-2 gap-7">
+        <div>
+          <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-muted">Where</p>
+          <p class="mt-2 font-extrabold">Temple Tots</p>
+          <p class="text-muted">Lower level, London Gospel Temple<br>288 Commissioners Rd W<br>London, ON N6J 1Y3</p>
+          <a class="link inline-flex items-center gap-1.5 mt-3" href="https://www.google.com/maps/search/?api=1&query=288+Commissioners+Rd+W+London+ON+N6J+1Y3" target="_blank" rel="noopener">Get directions <svg class="w-4 h-4"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div>
+          <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-muted">When</p>
+          <p class="mt-2 font-extrabold">Mon – Fri, 7:30am – 5:30pm</p>
+          <p class="text-muted">Open year-round. Closed on statutory holidays and 2 PD days. Early close Dec 24 and Dec 31.</p>
+        </div>
+      </div>
+      <div class="mt-7 pt-6 border-t border-ink/10 grid gap-3 text-[.92rem]">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4"><p class="text-muted">General &amp; tours</p><a class="link whitespace-nowrap" href="mailto:admin@templetots.ca">admin@templetots.ca</a></div>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4"><p class="text-muted">Waitlist</p><a class="link whitespace-nowrap" href="mailto:waitlist@templetots.ca">waitlist@templetots.ca</a></div>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4"><p class="text-muted">Billing</p><a class="link whitespace-nowrap" href="mailto:billing@templetots.ca">billing@templetots.ca</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="bg-ink text-white/80" data-bar-hide>
+  <div class="max-w-6xl mx-auto px-5 md:px-6 py-14 grid md:grid-cols-[1.3fr_1fr_1fr] gap-10">
+    <div>
+      <p class="display text-2xl font-semibold text-white">Temple Tots</p>
+      <p class="mt-3 max-w-sm text-[.95rem]">A nonprofit Christian daycare in Southwest London. Licensed by the Province of Ontario through the Ministry of Education.</p>
+    </div>
+    <div class="text-[.95rem]">
+      <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-white/50">Contact</p>
+      <a class="block mt-3 hover:text-white active:opacity-70" href="tel:+15196853206">519-685-3206</a>
+      <a class="block hover:text-white active:opacity-70" href="mailto:admin@templetots.ca">admin@templetots.ca</a>
+      <p class="mt-2">288 Commissioners Rd W<br>London, ON N6J 1Y3</p>
+    </div>
+    <div class="text-[.95rem]">
+      <p class="text-[.72rem] font-extrabold uppercase tracking-[.14em] text-white/50">Families</p>
+      <a class="block mt-3 hover:text-white active:opacity-70" href="enrol.html">Join the waitlist</a>
+      <a class="block hover:text-white active:opacity-70" href="enrol.html#fees">Fees</a>
+      <a class="block hover:text-white active:opacity-70" href="#faq">Questions</a>
+      <a class="block hover:text-white active:opacity-70" href="#visit">Book a tour</a>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 md:px-6 py-5 flex flex-col sm:flex-row justify-between gap-2 text-sm text-white/50">
+      <p>© 2026 Temple Tots</p>
+      <p>Concept preview by VisionLab AI · not the live site</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile action bar -->
+<div id="actionBar" class="lg:hidden fixed bottom-0 inset-x-0 z-50 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
+  <div class="float rounded-[20px] p-2 grid grid-cols-[.8fr_1.2fr] gap-2">
+    <a href="tel:+15196853206" class="btn btn-ghost !shadow-none !py-3.5"><svg class="w-5 h-5"><use href="#i-phone"/></svg>Call</a>
+    <a href="enrol.html" class="btn btn-primary !py-3.5 whitespace-nowrap"><span>Join the waitlist</span></a>
+  </div>
+</div>
+
+<script>
+  document.body.classList.remove('no-js');
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    const open = menu.dataset.open !== 'true';
+    menu.dataset.open = open; btn.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.dataset.open = 'false'; btn.setAttribute('aria-expanded', 'false'); }));
+  const revealAll = () => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  if (!('IntersectionObserver' in window)) revealAll();
+  window.addEventListener('beforeprint', revealAll);
+  document.querySelectorAll('[data-stagger]').forEach(g => g.querySelectorAll('.reveal').forEach((el, i) => el.style.transitionDelay = (i % 3) * 90 + 'ms'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Standout: the sun crosses the sky as you scroll through the day
+  const list = document.getElementById('dayList'), sun = document.getElementById('daySun'), pm = document.getElementById('skyPm');
+  if (list && sun) {
+    const steps = [...list.querySelectorAll('.step')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ticking = false;
+    const draw = () => {
+      ticking = false;
+      const r = list.getBoundingClientRect(), vh = innerHeight;
+      let p = still ? .5 : (vh * .62 - r.top) / Math.max(r.height, 1);
+      p = Math.min(1, Math.max(0, p));
+      const t = Math.PI * (1 - p);
+      sun.setAttribute('transform', `translate(${(160 + 136 * Math.cos(t)).toFixed(1)} ${(100 - 84 * Math.sin(t)).toFixed(1)})`);
+      if (pm) pm.style.opacity = Math.max(0, (p - .45) / .55).toFixed(2);
+      const n = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      steps.forEach((el, i) => { el.classList.toggle('lit', still || i <= n); el.classList.toggle('now', !still && i === n); });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', draw); draw();
+  }
+
+  // Hero headline rises in once the display font is ready (so it never swaps mid-animation)
+  const h1 = document.querySelector('.hero-h1');
+  if (h1) {
+    const go = () => requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('hero-in')));
+    (document.fonts && document.fonts.ready) ? document.fonts.ready.then(go) : go();
+    setTimeout(() => h1.classList.add('hero-in'), 1500);
+  }
+
+  // Phone action bar: hidden while the hero buttons, Visit or the footer are on screen
+  const bar = document.getElementById('actionBar');
+  if (bar) {
+    const onScreen = new Set();
+    const bo = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target));
+      bar.classList.toggle('show', onScreen.size === 0);
+    });
+    document.querySelectorAll('[data-bar-hide]').forEach(el => bo.observe(el));
+  }
+
+  // Preview mode (<html data-preview>): links that leave the page show a note instead
+  if (document.documentElement.hasAttribute('data-preview')) {
+    const toast = document.createElement('div');
+    toast.id = 'toast'; toast.setAttribute('role', 'status');
+    toast.className = 'float rounded-full px-5 py-3 text-sm font-extrabold text-ink whitespace-nowrap';
+    document.body.appendChild(toast);
+    let hide;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || !/^(tel:|mailto:|https?:)/i.test(a.getAttribute('href'))) return;
+      e.preventDefault();
+      toast.textContent = 'Preview: this goes live when the site does';
+      toast.classList.add('on'); clearTimeout(hide);
+      hide = setTimeout(() => toast.classList.remove('on'), 2400);
+    });
+  }
+</script>
+</body>
+</html>
