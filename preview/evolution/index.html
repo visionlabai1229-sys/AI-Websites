@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script>
+  // Fresh chat on every visit: clear the Retell widget's saved history (it lives in this browser only) before the widget loads.
+  try { Object.keys(localStorage).filter(k => k.indexOf('LS_CHAT') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+</script>
 <title>Evolution Dog Wash | Website assistant preview</title>
 <!--
   Private preview for Evolution Dog Wash (Carolyn, Tom, Matt), built by VisionLab AI 2026-12-21. v2 "premium" layout.
