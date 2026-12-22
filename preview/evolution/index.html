@@ -64,9 +64,16 @@ tailwind.config = {
   .link { transition: opacity .2s ease; }
   .link:hover { opacity: .75; }
   .link:active { opacity: .6; }
-  .nudge { animation: nudge 2.4s var(--spring) infinite; }
-  @keyframes nudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(4px,4px); } }
-  @media (prefers-reduced-motion: reduce) { .nudge { animation: none; } .chip, .chip:hover { transition: none; transform: none; } }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .85rem 1.4rem; font-weight: 600; font-size: 15px; line-height: 1; transition: transform .35s var(--spring), opacity .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn:focus-visible { outline: 3px solid #3E8FBF; outline-offset: 3px; }
+  .btn-primary { background: #28328F; color: #fff; box-shadow: 0 1px 2px rgba(22,27,69,.12), 0 12px 28px -10px rgba(40,50,143,.55); }
+  .btn-ghost { background: #fff; color: #28328F; border: 1.5px solid rgba(40,50,143,.22); box-shadow: 0 8px 22px -14px rgba(40,50,143,.35); }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .8s var(--spring) forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .12s; } .d3 { animation-delay: .2s; } .d4 { animation-delay: .28s; } .d5 { animation-delay: .38s; }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } .chip, .chip:hover, .btn, .btn:hover { transition: none; transform: none; } }
 </style>
 </head>
 <body class="bg-layers grain text-ink min-h-screen">
@@ -90,30 +97,39 @@ tailwind.config = {
 
     <!-- Hero -->
     <section class="max-w-5xl mx-auto px-6 pt-14 md:pt-20 pb-12">
-      <p class="text-sm font-semibold tracking-wide uppercase text-sky">Your website assistant</p>
-      <h1 class="mt-3 text-4xl md:text-6xl font-bold text-royal-deep leading-[1.08] max-w-4xl">Ask it what your buyers ask.</h1>
-      <p class="mt-6 text-lg text-muted max-w-2xl">It answers from your FAQs and your website, asks your qualifying questions, and tells you who's worth a sales call. Type to it or talk to it with the button in the bottom-right corner, the same place it will sit on your new site.</p>
-      <p class="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-royal">
-        Start with the button in the corner
-        <svg class="nudge w-5 h-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 7v8H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </p>
+      <p class="rise d1 text-sm font-semibold tracking-wide uppercase text-sky">Your website assistant</p>
+      <h1 class="rise d2 mt-3 text-4xl md:text-6xl font-bold text-royal-deep leading-[1.08] max-w-4xl">Ask it what your buyers ask.</h1>
+      <p class="rise d3 mt-6 text-lg text-muted max-w-2xl">It answers from your FAQs and your website, asks your qualifying questions, and tells you who's worth a sales call. On your new site it will sit in the bottom-right corner, like the button on this page.</p>
+      <div class="rise d4 mt-8 flex flex-wrap items-center gap-3">
+        <button type="button" data-open="chat" class="btn btn-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Type to it
+        </button>
+        <button type="button" data-open="voice" class="btn btn-ghost">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Talk to it
+        </button>
+        <span class="text-sm text-muted">or use the button in the corner</span>
+      </div>
     </section>
 
     <!-- Two ways -->
-    <section class="max-w-5xl mx-auto px-6 pb-14 grid md:grid-cols-2 gap-6">
+    <section class="rise d5 max-w-5xl mx-auto px-6 pb-14 grid md:grid-cols-2 gap-6">
       <div class="bg-white rounded-[18px] p-7 elev-2 border border-royal/5">
         <div class="w-11 h-11 rounded-xl bg-royal-tint text-royal grid place-items-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
         </div>
         <h2 class="mt-5 text-2xl font-bold text-ink">Type</h2>
-        <p class="mt-2 text-muted">Open the button, pick <strong class="text-ink font-semibold">Chat Assistant</strong> and ask anything, the way a groomer would at 10pm.</p>
+        <p class="mt-2 text-muted">Ask anything, the way a groomer would at 10pm. It answers in seconds and asks a question back.</p>
+        <button type="button" data-open="chat" class="link mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-royal">Start typing <span aria-hidden="true">&rarr;</span></button>
       </div>
       <div class="bg-white rounded-[18px] p-7 elev-2 border border-royal/5">
         <div class="w-11 h-11 rounded-xl bg-sky-tint text-sky grid place-items-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </div>
         <h2 class="mt-5 text-2xl font-bold text-ink">Talk</h2>
-        <p class="mt-2 text-muted">Pick <strong class="text-ink font-semibold">Voice Assistant</strong>, allow the microphone and talk like you're on the phone. It's the same assistant that will answer your line after hours.</p>
+        <p class="mt-2 text-muted">Allow the microphone and talk like you're on the phone. It's the same assistant that will answer your line after hours.</p>
+        <button type="button" data-open="voice" class="link mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-royal">Start talking <span aria-hidden="true">&rarr;</span></button>
       </div>
     </section>
 
@@ -177,6 +193,19 @@ tailwind.config = {
       'I sell shampoo wholesale. Who do I talk to?'
     ]}
   ];
+  // Open the Retell widget straight into chat or voice (it has no JS API; this clicks its own buttons).
+  function openAssistant(mode) {
+    const host = document.getElementById('retell-widget-root');
+    const root = host && host.firstElementChild && host.firstElementChild.shadowRoot;
+    if (!root) return;
+    const label = mode === 'voice' ? 'Voice Assistant' : 'Chat Assistant';
+    const pick = () => { const b = [...root.querySelectorAll('button')].find(x => x.textContent.includes(label)); if (b) { b.click(); return true; } return false; };
+    if (pick()) return;
+    const fab = root.querySelector('button[aria-label="Open Assistant"]');
+    if (fab) { fab.click(); setTimeout(pick, 350); }
+  }
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openAssistant(b.dataset.open)));
+
   const wrap = document.getElementById('groups');
   for (const g of groups) {
     const card = document.createElement('div');
